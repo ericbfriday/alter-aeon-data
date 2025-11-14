@@ -1,0 +1,278 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "theme": "monokai",
+  "autoupdate": true,
+  "model": "zai/glm-4.6",
+  "small_model": "zai/glm-4.5-air",
+  "provider": {
+    "zai": {
+      "models": {
+        "glm-4.6": {
+          "name": "GLM-4.6"
+        },
+        "glm-4.5-air": {
+          "name": "GLM-4.5-air"
+        }
+      }
+    },
+    "openrouter": {
+      "models": {
+        "zai/glm-4.6": {},
+        "anthropic/claude-sonnet-4": {},
+        "openai/gpt-4-turbo": {}
+      }
+    },    
+    "lmstudio": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LM Studio (local)",
+      "options": {
+        "baseURL": "http://192.168.50.88:1234/v1"
+      },
+      "models": {
+        "text-embedding-qwen3-embedding-8b": {
+          "name": "Qwen3-Embedding-8B"
+        },
+        "openai/gpt-oss-20b": {
+          "name": "GPT-OSS-20B (local)"
+        }
+      }
+    }
+  },
+  "tools": {
+    "read": true,
+    "grep": true,
+    "glob": true,
+    "list": true,
+    "bash": true,
+    "edit": true,
+    "write": true,
+    "patch": true,
+    "todoread": true,
+    "todowrite": true,
+    "webfetch": true
+  },
+  "agent": {
+    "general": {
+      "mode": "primary",
+      "description": "Primary agent for coordinating specialized subagents",
+      "model": "zai/glm-4.6",
+      "temperature": 0.1,
+      "tools": {
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "patch": false,
+        "todoread": true,
+        "todowrite": true,
+        "webfetch": true
+      }
+    },
+    "codebase-analyzer": {
+      "description": "Analyzes codebase implementation details. Call the codebase-analyzer agent when you need to find detailed information about specific components.",
+      "mode": "subagent",
+      "model": "zai/glm-4.6",
+      "temperature": 0.1,
+      "tools": {
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "patch": false,
+        "todoread": false,
+        "todowrite": false,
+        "webfetch": false
+      },
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "codebase-locator": {
+      "description": "Locates files, directories, and components relevant to a feature or task. Call `codebase-locator` with human language prompt describing what you're looking for. Basically a \"Super Grep/Glob/LS tool\" — Use it if you find yourself desiring to use one of these tools more than once.",
+      "mode": "subagent",
+      "model": "zai/glm-4.6",
+      "temperature": 0.1,
+      "tools": {
+        "read": false,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "patch": false,
+        "todoread": false,
+        "todowrite": false,
+        "webfetch": false
+      },
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "codebase-pattern-finder": {
+      "description": "codebase-pattern-finder is a useful subagent_type for finding similar implementations, usage examples, or existing patterns that can be modeled after. It will give you concrete code examples based on what you're looking for! It's sorta like codebase-locator, but it will not only tell you the location of files, it will also give you code details!",
+      "mode": "subagent",
+      "model": "zai/glm-4.6",
+      "temperature": 0.1,
+      "tools": {
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "patch": false,
+        "todoread": false,
+        "todowrite": false,
+        "webfetch": false
+      },
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "thoughts-analyzer": {
+      "description": "The research equivalent of codebase-analyzer. Use this subagent_type when wanting to deep dive on a research topic. Not commonly needed otherwise.",
+      "mode": "subagent",
+      "model": "zai/glm-4.6",
+      "temperature": 0.1,
+      "tools": {
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "patch": false,
+        "todoread": false,
+        "todowrite": false,
+        "webfetch": false
+      },
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "thoughts-locator": {
+      "description": "Discovers relevant documents in thoughts/ directory (We use this for all sorts of metadata storage!). This is really only relevant/needed when you're in a reseaching mood and need to figure out if we have random thoughts written down that are relevant to your current research task. Based on the name, I imagine you can guess this is the `thoughts` equivilent of `codebase-locator`",
+      "mode": "subagent",
+      "model": "zai/glm-4.6",
+      "temperature": 0.1,
+      "tools": {
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "patch": false,
+        "todoread": false,
+        "todowrite": false,
+        "webfetch": false
+      },
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "web-search-researcher": {
+      "description": "Used to perform web searches from a URL and analyze the contents based on a query.",
+      "mode": "subagent",
+      "model": "zai/glm-4.5-air",
+      "temperature": 0.1,
+      "tools": {
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "patch": false,
+        "todoread": false,
+        "todowrite": false,
+        "webfetch": false
+      },
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "webfetch": "deny"
+      }
+    }
+  },
+  "mcp": {
+    "serena": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server",
+        "--help"
+      ],
+      "enabled": true,
+      "environment": {}
+    },
+    "gh_grep": {
+      "type": "remote",
+      "url": "https://mcp.grep.app"
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
+      }
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@executeautomation/playwright-mcp-server"]
+    },
+    "tavily": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-tavily"],
+      "environment": {
+        "TAVILY_API_KEY": "{env:TAVILY_API_KEY}"
+      }
+    },
+    "magic": {
+      "type": "local",
+      "command": ["npx", "-y", "@21st-dev/mcp-server-magic"],
+      "environment": {
+        "API_KEY": "{env:API_KEY}"
+      }
+    },
+    "morphllm-fast-apply": {
+      "type": "local",
+      "command": ["npx", "-y", "@morphllm/mcp-server-fast-apply"],
+      "environment": {
+        "MORPH_API_KEY": "{env:MORPH_API_KEY}"
+      }
+    }
+  }
+}

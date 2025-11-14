@@ -1,0 +1,31 @@
+{
+  "name": "alter-aeon-data",
+  "type": "module",
+  "private": true,
+  "module": "index.ts",
+  "scripts": {
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "eslint:inspect": "bunx -b @eslint/config-inspector"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9"
+  },
+  "dependencies": {
+    "@chroma-core/all": "^0.1.8",
+    "@chroma-core/default-embed": "^0.1.9",
+    "chromadb": "^3.1.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^6.2.0",
+    "@total-typescript/ts-reset": "^0.6.1",
+    "@types/bun": "latest",
+    "eslint": "^9.38.0",
+    "eslint-plugin-command": "^3.3.1"
+  },
+  "trustedDependencies": [
+    "onnxruntime-node",
+    "protobufjs"
+  ]
+}
